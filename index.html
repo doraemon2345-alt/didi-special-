@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Lovely Didi ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  background: linear-gradient(135deg, black, #2b0000);
+}
+
+/* Slides */
+.slide {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.active {
+  display: flex;
+}
+
+h1 {
+  color: red;
+  font-size: 2.5rem;
+}
+
+p {
+  font-size: 1.2rem;
+  max-width: 80%;
+}
+
+/* Button */
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  background: red;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* 🌸 Flower Rain */
+.flower {
+  position: absolute;
+  top: -50px;
+  font-size: 22px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 💖 10 SLIDES -->
+
+<div class="slide active">
+<h1>For My Lovely Didi ❤️</h1>
+<p>You are not just my sister... you are my second mother 💕</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h1>Childhood 🥺</h1>
+<p>From childhood till now, you always cared for me</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h1>Support 💖</h1>
+<p>You always stood by my side no matter what</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h1>Guidance ✨</h1>
+<p>You taught me what is right and wrong</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h1>Memories 🌸</h1>
+<p>Every memory with you is special to me</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h1>Care 🫶</h1>
+<p>No one can care for me the way you do</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h1>Smile 😊</h1>
+<p>Your smile makes everything better</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h1>Bond 💞</h1>
+<p>Our bond is something I will always protect</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h1>Thank You ❤️</h1>
+<p>Thank you for everything you have done for me</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h1>Final 💖</h1>
+<p>I love you so much didi 🥹❤️</p>
+<button onclick="restart()">Again</button>
+</div>
+
+<script>
+let i = 0;
+let slides = document.querySelectorAll(".slide");
+
+function next(){
+  slides[i].classList.remove("active");
+  i++;
+  slides[i].classList.add("active");
+}
+
+function restart(){
+  slides[i].classList.remove("active");
+  i = 0;
+  slides[i].classList.add("active");
+}
+
+/* 🌸 Flower rain continuous */
+function createFlower(){
+  const f = document.createElement("div");
+  f.classList.add("flower");
+
+  const items = ["🌸","🌹","🌺","💮"];
+  f.innerHTML = items[Math.floor(Math.random()*items.length)];
+
+  f.style.left = Math.random()*window.innerWidth + "px";
+  f.style.animationDuration = (3 + Math.random()*5) + "s";
+
+  document.body.appendChild(f);
+
+  setTimeout(()=>{ f.remove(); },8000);
+}
+
+setInterval(createFlower, 200);
+</script>
+
+</body>
+</html>
